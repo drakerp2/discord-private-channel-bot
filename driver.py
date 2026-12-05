@@ -38,7 +38,7 @@ pass
 
 def fixStructure(guild: discord.Guild):
     guild_id = guild.id
-    if os.isfile(f'{config_dir}/{guild_id}'):
+    if os.path.isfile(f'{config_dir}/{guild_id}'):
         os.rename(f'{config_dir}/{guild_id}', f'{config_dir}/temp.conf')
         os.mkdir(f'{config_dir}/{guild_id}')
         os.rename(f'{config_dir}/temp.conf', f'{config_dir}/{guild_id}/perms.conf')
@@ -143,14 +143,14 @@ pass
 @commands.has_permissions(administrator=True)
 async def remove(ctx: commands.Context[commands.Bot], target: commands.Greedy[typing.Union[discord.Member, discord.Role]]):
     for i in target:
-        await add_remove_clear_driver(ctx, i, True)
+        await add_remove_clear_driver(ctx, i, False)
 pass
 
 @bot.command()
 @commands.has_permissions(administrator=True)
 async def clear(ctx: commands.Context[commands.Bot], target: commands.Greedy[typing.Union[discord.Member, discord.Role]]):
     for i in target:
-        await add_remove_clear_driver(ctx, i, True)
+        await add_remove_clear_driver(ctx, i, None)
 pass
 
 @bot.command()
